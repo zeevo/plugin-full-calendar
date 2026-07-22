@@ -35,6 +35,7 @@ import { openEventContextMenu } from './context/EventContextMenuBuilder';
 
 // Import refactored handlers
 import { ViewContext } from './calendar/ViewContext';
+import { resolveInitialView } from './calendar/resolveInitialView';
 import { ViewZoomHandler } from './calendar/ViewZoomHandler';
 import { ViewSearchHandler } from './calendar/ViewSearchHandler';
 import { ViewTimelineHandler } from './calendar/ViewTimelineHandler';
@@ -216,8 +217,22 @@ export class CalendarView extends ItemView implements ViewContext {
       const { renderCalendar } = await import('./settings/sections/calendars/calendar');
       let currentViewType = '';
 
-      const handleViewChange = () => {
-        const newViewType = this.fullCalendarView?.view?.type || '';
+      // Restore the last-used view so the calendar reopens where the user left off.
+      const resolvedInitialView = resolveInitialView(PluginState.getSettings(), calendarConfig);
+
+      const handleViewChange = (viewType?: string, isNarrow?: boolean) => {
+        const newViewType = viewType || this.fullCalendarView?.view?.type || '';
+
+        // Remember the last-used view so the calendar reopens where the user left off.
+        if (newViewType && isNarrow !== undefined) {
+          const slot = isNarrow ? 'mobile' : 'desktop';
+          const settings = PluginState.getSettings();
+          if (settings.lastView[slot] !== newViewType) {
+            settings.lastView[slot] = newViewType;
+            void PluginState.saveSettings(false);
+          }
+        }
+
         const wasTimeline = currentViewType.includes('resourceTimeline');
         const isTimeline = newViewType.includes('resourceTimeline');
 
@@ -249,7 +264,7 @@ export class CalendarView extends ItemView implements ViewContext {
             ? calendarConfig.enableAdvancedCategorization
             : PluginState.getSettings().enableAdvancedCategorization,
         onViewChange: handleViewChange,
-        initialView: calendarConfig.initialView,
+        initialView: resolvedInitialView,
         businessHours: (() => {
           const businessHours =
             calendarConfig.businessHours || PluginState.getSettings().businessHours;

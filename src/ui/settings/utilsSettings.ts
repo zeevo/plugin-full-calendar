@@ -51,6 +51,7 @@ export function migrateAndSanitizeSettings(settings: unknown): {
     defaultCalendar: raw.defaultCalendar ?? 0,
     firstDay: raw.firstDay ?? 0,
     initialView: raw.initialView ?? { desktop: 'timeGridWeek', mobile: 'timeGrid3Days' },
+    lastView: raw.lastView ?? DEFAULT_SETTINGS.lastView,
     timeFormat24h: raw.timeFormat24h ?? false,
     clickToCreateEventFromMonthView: raw.clickToCreateEventFromMonthView ?? true,
     displayTimezone: raw.displayTimezone ?? null,

@@ -40,7 +40,7 @@ These settings allow you to focus on your active hours and clean up the UI:
 
 *   **Click to Create Event (Month View)**: If enabled, clicking an empty date cell in month view immediately opens the [event creation modal](../events/manage.md).
 *   **Milestones and Progress**: Open the milestones page from Appearance to review read-only progress cards and unlock status. See [Milestones and Progress](../features/milestones.md).
-*   **Initial View (Desktop/Mobile)**: Define which [view mode](../views/index.md) (e.g., `timeGridWeek`, `listMonth`) the plugin opens by default on different devices.
+*   **Initial View (Desktop/Mobile)**: Define which [view mode](../views/index.md) (e.g., `timeGridWeek`, `listMonth`) the plugin opens by default on different devices. The plugin also remembers the last [view mode](../views/index.md) you switched to and reopens it the next time you open the calendar, so this setting acts as the fallback until you change views. A [workspace](workspaces.md) that pins its own default view always takes precedence over the remembered view.
 *   **Show Event in Status Bar**: Display the current or upcoming event in the Obsidian [status bar](../features/statusbar.md). See: [Status Bar Integration](../features/statusbar.md).
 *   **Highlight Current/Next Event**: Visually emphasize the event happening now or starting soon.
 *   **Header Date Format**: Choose from several presets for how dates appear in column headers (e.g., `Wed 4/9`).

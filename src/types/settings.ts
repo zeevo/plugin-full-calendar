@@ -172,6 +172,12 @@ export interface FullCalendarSettings {
     desktop: string;
     mobile: string;
   };
+  // The most recently used view, persisted so the calendar reopens where you left off.
+  // Empty strings mean "no memory yet"; falls back to `initialView`.
+  lastView: {
+    desktop: string;
+    mobile: string;
+  };
   timeFormat24h: boolean;
   clickToCreateEventFromMonthView: boolean;
   displayTimezone: string | null;
@@ -269,6 +275,10 @@ export const DEFAULT_SETTINGS: FullCalendarSettings = {
   initialView: {
     desktop: 'timeGridWeek',
     mobile: 'timeGrid3Days'
+  },
+  lastView: {
+    desktop: '',
+    mobile: ''
   },
   timeFormat24h: false,
   clickToCreateEventFromMonthView: true,
