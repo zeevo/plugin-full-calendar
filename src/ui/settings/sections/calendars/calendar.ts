@@ -64,7 +64,7 @@ interface ExtraRenderProps {
   eventDragStop?: (event: EventApi, mouseEvent: MouseEvent) => void;
   forceNarrow?: boolean;
   resources?: { id: string; title: string; eventColor?: string }[];
-  onViewChange?: () => void; // Add view change callback
+  onViewChange?: (viewType: string, isNarrow: boolean) => void; // Add view change callback
   businessHours?: boolean | object; // Support for business hours
   drop?: (taskId: string, date: Date, allDay: boolean) => Promise<void>; // Drag-and-drop from backlog
   timeZone?: string;
@@ -1197,8 +1197,8 @@ export async function renderCalendar(
       }
     },
 
-    viewDidMount: () => {
-      onViewChange?.();
+    viewDidMount: (arg: { view: { type: string } }) => {
+      onViewChange?.(arg.view.type, isNarrow);
       updateCurrentOrNextEventHighlight();
       window.requestAnimationFrame(() => ensureToolbarSearchControl());
     },
